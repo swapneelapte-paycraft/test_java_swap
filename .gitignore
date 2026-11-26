@@ -21,6 +21,7 @@ target/
 .env
 .env.*
 *.jks
+!src/main/resources/ta-truststore.jks
 
 ### NetBeans ###
 /nbproject/private/

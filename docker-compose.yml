@@ -1,0 +1,15 @@
+services:
+  ta-api:
+    build:
+      context: .
+    ports:
+      - "9081:9081"
+    environment:
+      TA_BASE_URL: ${TA_BASE_URL:-https://staging.transactionanalysts.com:444/OnboardingApi/eapi/Service_API}
+      TA_USER_ID: ${TA_USER_ID:-}
+      TA_SECRET_KEY: ${TA_SECRET_KEY:-}
+      TA_TOKEN_ENDPOINT: ${TA_TOKEN_ENDPOINT:-Create_Token}
+      TA_TOKEN_VALIDITY_MINUTES: ${TA_TOKEN_VALIDITY_MINUTES:-30}
+      TA_IS_TOKEN_EXPIRE: ${TA_IS_TOKEN_EXPIRE:-true}
+      TA_TRUSTSTORE_PASSWORD: ${TA_TRUSTSTORE_PASSWORD:-changeit}
+    restart: unless-stopped
