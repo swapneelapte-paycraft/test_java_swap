@@ -1,0 +1,16 @@
+server:
+  port: 9081
+
+spring:
+  application:
+    name: TA
+
+ta:
+  base-url: https://staging.transactionanalysts.com:444/OnboardingApi/eapi/Service_API
+  user-id: ${TA_USER_ID:}
+  secret-key: ${TA_SECRET_KEY:}
+  token-endpoint: Create_Token
+  trust-store: classpath:ta-truststore.jks
+  trust-store-password: ${TA_TRUSTSTORE_PASSWORD:changeit}
+  token-validity-minutes: 30
+  is-token-expire: true
