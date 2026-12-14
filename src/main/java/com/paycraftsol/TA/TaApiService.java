@@ -78,6 +78,10 @@ public class TaApiService {
     }
 
     public UpstreamResponse call(String endpoint, String token, JsonNode body) {
+        return call(endpoint, token, null, body);
+    }
+
+    public UpstreamResponse call(String endpoint, String token, String sessionToken, JsonNode body) {
         validateConfiguration(false);
         if (token == null || token.isBlank()) {
             throw new IllegalArgumentException("X-Token header is required");
@@ -85,12 +89,16 @@ public class TaApiService {
         String canonicalBody = canonicalJson(body == null ? mapper.createObjectNode() : body);
         String hash = generateHash(properties.userId(), canonicalBody, properties.secretKey());
 
-        HttpRequest request = HttpRequest.newBuilder(URI.create(joinUrl(properties.baseUrl(), endpoint)))
+        HttpRequest.Builder requestBuilder = HttpRequest.newBuilder(URI.create(joinUrl(properties.baseUrl(), endpoint)))
                 .header("Content-Type", "application/json")
                 .header("X-UserID", properties.userId())
                 .header("X-Hash", hash)
                 .header("X-Token", token)
-                .header("X-IsTokenExpire", String.valueOf(properties.isTokenExpire()))
+                .header("X-IsTokenExpire", String.valueOf(properties.isTokenExpire()));
+        if (sessionToken != null && !sessionToken.isBlank()) {
+            requestBuilder.header("X-SessionToken", sessionToken);
+        }
+        HttpRequest request = requestBuilder
                 .POST(HttpRequest.BodyPublishers.ofString(canonicalBody, StandardCharsets.UTF_8))
                 .build();
         return send(request);

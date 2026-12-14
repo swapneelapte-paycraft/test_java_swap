@@ -28,6 +28,7 @@ public class TaApiController {
     @PostMapping("/call/{endpoint}")
     public ResponseEntity<String> call(@PathVariable String endpoint,
                                       @RequestHeader("X-Token") String token,
+                                      @RequestHeader(value = "X-SessionToken", required = false) String sessionToken,
                                       @RequestBody(required = false) JsonNode body) {
         String requestJson = body == null ? "{}" : body.toString();
         log.info("TA /call request: endpoint={}, json={}", endpoint, requestJson);
@@ -39,7 +40,7 @@ public class TaApiController {
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(errorJson);
         }
-        TaApiService.UpstreamResponse response = service.call(endpoint, token, body);
+        TaApiService.UpstreamResponse response = service.call(endpoint, token, sessionToken, body);
         log.info("TA /call response: endpoint={}, status={}, json={}", endpoint, response.status(), response.body());
         return ResponseEntity.status(response.status())
                 .contentType(MediaType.APPLICATION_JSON)
